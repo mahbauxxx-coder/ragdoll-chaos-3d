@@ -1,17 +1,6 @@
 # Ragdoll Chaos 3D
 
-A mobile-friendly, non-graphic 3D physics playground built with Three.js + cannon-es.
+Push ke branch `main`, lalu unduh artifact `ragdoll-chaos-debug-apk` dari tab Actions.
 
-## Build an APK locally
-1. Install Node.js 20+ and Java 21.
-2. `npm install`
-3. `npx cap add android`
-4. `npx cap sync android`
-5. `cd android && ./gradlew assembleDebug`
-6. APK: `android/app/build/outputs/apk/debug/app-debug.apk`
-
-## Build with GitHub Actions
-Push this folder to a GitHub repository. Open **Actions → Build Android APK**.
-When the workflow finishes, download the `ragdoll-chaos-debug-apk` artifact.
-
-The game uses stylized arcade effects only: no gore or realistic weapon simulation.
+Lokal: `npm install && npm run build`, buka `www/index.html`.
+Kontrol: joystick / WASD, geser layar untuk memutar kamera, Spasi lompat, 1-3 alat, E pakai, R reset.

@@ -1,42 +1,39 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10151d"><title>Ragdoll Chaos 3D</title>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ragdoll Chaos 3D</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10151d;color:#fff;font-family:system-ui,Arial;touch-action:none}
-canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.panel{background:#101923cc;border:1px solid #ffffff22;border-radius:14px;padding:9px 12px;backdrop-filter:blur(8px);font-size:12px;box-shadow:0 4px 18px #0005}
-.brand{font-weight:900;letter-spacing:.5px;font-size:14px}.sub{color:#9eb2c5;font-size:10px}.stats{display:flex;gap:8px}.stat b{display:block;font-size:15px}
-#message{position:absolute;top:76px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#d7f7ff;font-weight:700;text-shadow:0 2px 5px #000;font-size:12px}
-#controls{position:absolute;bottom:14px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;gap:8px}
-.pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:5px;pointer-events:auto}
-button{border:1px solid #ffffff30;background:#172635dd;color:#fff;border-radius:12px;font-weight:800;font-size:13px;min-width:42px;min-height:42px;touch-action:none}
-button:active,.selected{background:#1b9c83;border-color:#8ffff0}
-.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:65%;pointer-events:auto}
-.actions button{font-size:11px;padding:0 10px}.wide{min-width:66px}
-#hint{position:absolute;bottom:116px;left:50%;transform:translateX(-50%);font-size:10px;color:#d5e1ec;background:#101923aa;padding:6px 10px;border-radius:10px;white-space:nowrap}
-@media(min-width:800px){.pad button{width:48px;height:48px}.actions button{min-width:76px}}
-</style></head>
-<body>
-<div id="hud">
- <div class="top">
-  <div class="panel"><div class="brand">RAGDOLL CHAOS 3D</div><div class="sub">PHYSICS PLAYGROUND</div></div>
-  <div class="stats"><div class="panel stat"> <span class="sub">ZONE</span><b id="zone">PLAZA</b></div><div class="panel stat"><span class="sub">STATE</span><b id="state">READY</b></div></div>
- </div>
- <div id="message">Explore the obstacle playground</div>
- <div id="hint">Move: WASD / arrows · Jump: Space · Tools: 1 / 2 / 3</div>
- <div id="controls">
-  <div class="pad">
-   <button style="grid-column:2" data-move="forward">▲</button>
-   <button style="grid-column:1;grid-row:2" data-move="left">◀</button>
-   <button style="grid-column:2;grid-row:2" data-move="back">▼</button>
-   <button style="grid-column:3;grid-row:2" data-move="right">▶</button>
-  </div>
-  <div class="actions">
-   <button id="jump" class="wide">JUMP</button><button id="hand">HAND</button><button id="bat">BAT</button><button id="pistol">PISTOL</button><button id="fire" class="wide">USE</button><button id="reset">RESET</button>
-  </div>
- </div>
-</div>
-<script type="module" src="./game.js"></script>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#10151d;color:#fff;font-family:system-ui,sans-serif;touch-action:none}
+canvas{display:block}
+.glass{background:#0e1722d9;border:1px solid #ffffff24;border-radius:14px}
+header{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));display:flex;gap:6px;pointer-events:none}
+header div{padding:7px 10px;font-size:10px;color:#9eb2c5;min-width:62px}
+header b{display:block;font-size:14px;color:#fff}
+header .brand{margin-right:auto}
+#msg{position:fixed;top:calc(68px + env(safe-area-inset-top));left:12px;right:12px;text-align:center;font-weight:700;font-size:13px;text-shadow:0 1px 4px #000;pointer-events:none}
+#stick{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%}
+#knob{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:#2ed3b4;box-shadow:0 2px 10px #0008;pointer-events:none}
+nav{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,58px);gap:6px}
+button{height:56px;color:#fff;font:800 11px system-ui,sans-serif;touch-action:none}
+button:active,button[aria-pressed=true]{background:#168f79;border-color:#8ffff0;transform:scale(.95)}
+#use{background:#c4552d}#jump{background:#2767a8}
+</style></head><body>
+<header>
+  <div class="glass brand">RAGDOLL<b>CHAOS 3D</b></div>
+  <div class="glass">ZONA<b id="zone">PLAZA</b></div>
+  <div class="glass">SKOR<b id="score">0</b></div>
+</header>
+<div id="msg" role="status">Geser layar untuk memutar kamera</div>
+<div id="stick" class="glass" aria-label="Joystick gerak"><div id="knob"></div></div>
+<nav>
+  <button class="glass" data-tool="hand">✋<br>TANGAN</button>
+  <button class="glass" data-tool="bat">🏏<br>PEMUKUL</button>
+  <button class="glass" data-tool="pulse">⚡<br>PULSE</button>
+  <button class="glass" id="reset">↺<br>RESET</button>
+  <button class="glass" id="jump">⤒<br>LOMPAT</button>
+  <button class="glass" id="use">●<br>PAKAI</button>
+</nav>
+<script src="game.bundle.js"></script>
 </body></html>
